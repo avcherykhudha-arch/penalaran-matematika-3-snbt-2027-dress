@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f4f8fc;
+    color: #0b1d33;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Lightweight Mechanical Glowing Outline Animation (compositor-friendly transform!) */
+@keyframes beam-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes cover-grid-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-12px, -8px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.question-beam-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  padding: 2.5px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(20, 184, 166, 0.35), rgba(37, 99, 235, 0.35));
+  box-shadow:
+    0 10px 26px -14px rgba(2, 132, 199, 0.35),
+    0 2px 8px -2px rgba(13, 148, 136, 0.16);
+}
+
+.question-beam-box::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1100px;
+  height: 1100px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 45deg,
+    #0ea5e9 75deg,
+    #14b8a6 115deg,
+    #2563eb 155deg,
+    transparent 190deg,
+    transparent 235deg,
+    #38bdf8 270deg,
+    #0d9488 305deg,
+    #6366f1 335deg,
+    transparent 360deg
+  );
+  will-change: transform;
+  animation: beam-spin 8s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.question-beam-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.125rem - 2.5px);
+  background: #ffffff;
+}
+
+.question-beam-box[data-variant="answered"] {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.45), rgba(2, 132, 199, 0.45));
+}
+
+.question-beam-box[data-variant="answered"]::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 50deg,
+    #0d9488 95deg,
+    #10b981 140deg,
+    #0284c7 185deg,
+    transparent 220deg,
+    #06b6d4 285deg,
+    #14b8a6 330deg,
+    transparent 360deg
+  );
+}
+
+.question-beam-box[data-variant="flagged"] {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.5), rgba(14, 165, 233, 0.4));
+}
+
+.question-beam-box[data-variant="flagged"]::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 40deg,
+    #f59e0b 90deg,
+    #fb923c 145deg,
+    #0ea5e9 200deg,
+    transparent 250deg,
+    #fbbf24 315deg,
+    transparent 360deg
+  );
+}
+
+.question-beam-box[data-variant="correct"] {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.55), rgba(20, 184, 166, 0.5));
+}
+
+.question-beam-box[data-variant="correct"]::before {
+  background: conic-gradient(
+    from 0deg,
+    #059669 0deg,
+    #14b8a6 120deg,
+    #0284c7 240deg,
+    #059669 360deg
+  );
+}
+
+.question-beam-box[data-variant="wrong"] {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.55), rgba(249, 115, 22, 0.45));
+}
+
+.question-beam-box[data-variant="wrong"]::before {
+  background: conic-gradient(
+    from 0deg,
+    #e11d48 0deg,
+    #f97316 120deg,
+    #2563eb 240deg,
+    #e11d48 360deg
+  );
+}
+
+.cover-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  animation: cover-grid-drift 18s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 7s ease-in-out infinite;
+}
+
+.math-expr {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slim scrollbar for question rail */
+.slim-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: rgba(14, 116, 144, 0.25);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-beam-box,
+  .question-beam-box::before,
+  .cover-blueprint-grid,
+  .animate-float-gentle {
+    animation: none !important;
+  }
+}
